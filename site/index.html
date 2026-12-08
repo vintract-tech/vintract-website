@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Home page styles. Bump ?v on every change. -->
-  <link rel="stylesheet" href="/css/home.css?v=20261209a" />
+  <link rel="stylesheet" href="/css/home.css?v=20261209c" />
 
   <!-- Plausible: privacy-friendly, cookieless, GDPR/DPDP compliant. -->
   <script defer data-domain="vintract.com" src="https://plausible.io/js/script.js"></script>
@@ -230,6 +230,17 @@
             </div>
           </article>
 
+          <div class="screens reveal" data-screens>
+            <div class="screens__win">
+              <div class="screens__bar">
+                <span class="screens__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="screens__tabs" role="tablist" aria-label="Jishu screens"><button type="button" role="tab" aria-selected="true" class="is-on" data-src="/assets/screens/jishu-dashboard.webp" data-alt="Jishu dashboard with today's sheets, open NOT OK points and a daily chart">Dashboard</button><button type="button" role="tab" aria-selected="false" class="" data-src="/assets/screens/jishu-abnormalities.webp" data-alt="Jishu abnormality panels by status, machine and check point">Abnormalities</button></div>
+                <span class="screens__note">Real product · sample data</span>
+              </div>
+              <div class="screens__view"><img src="/assets/screens/jishu-dashboard.webp" alt="Jishu dashboard with today's sheets, open NOT OK points and a daily chart" width="1800" height="1125" loading="lazy" /></div>
+            </div>
+          </div>
+
           <!-- Varuna -->
           <article class="row row--flip reveal" id="varuna">
             <div class="row__photo">
@@ -256,6 +267,17 @@
               <div class="row__cta"><a href="/contact.html" class="btn btn--brand">Book a Varuna demo</a></div>
             </div>
           </article>
+
+          <div class="screens reveal" data-screens>
+            <div class="screens__win">
+              <div class="screens__bar">
+                <span class="screens__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="screens__tabs" role="tablist" aria-label="Varuna screens"><button type="button" role="tab" aria-selected="true" class="is-on" data-src="/assets/screens/varuna-dashboard.webp" data-alt="Varuna dashboard with inspection coverage and open observations">Dashboard</button><button type="button" role="tab" aria-selected="false" class="" data-src="/assets/screens/varuna-schedule.webp" data-alt="Varuna monthly inspection schedule calendar">Schedule</button><button type="button" role="tab" aria-selected="false" class="" data-src="/assets/screens/varuna-observations.webp" data-alt="Varuna list of open observations with owner and target date">Observations</button></div>
+                <span class="screens__note">Real product · sample data</span>
+              </div>
+              <div class="screens__view"><img src="/assets/screens/varuna-dashboard.webp" alt="Varuna dashboard with inspection coverage and open observations" width="1800" height="1125" loading="lazy" /></div>
+            </div>
+          </div>
 
           <!-- Factory ERP -->
           <article class="row reveal" id="platform">
@@ -433,6 +455,22 @@
         if (e.target.tagName === 'A') { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
       });
 
+      // Product screens: the tabs swap the picture inside the window.
+      document.querySelectorAll('[data-screens]').forEach(function (box) {
+        var img = box.querySelector('img'), tabs = box.querySelectorAll('button');
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            if (tab.classList.contains('is-on')) return;
+            tabs.forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-selected', 'false'); });
+            tab.classList.add('is-on'); tab.setAttribute('aria-selected', 'true');
+            img.classList.add('is-out');
+            var next = new Image();
+            next.onload = function () { img.src = tab.dataset.src; img.alt = tab.dataset.alt; img.classList.remove('is-out'); };
+            next.src = tab.dataset.src;
+          });
+        });
+      });
+
       // Sections animate in once, when they enter the screen.
       var items = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('is-in'); }); }
@@ -450,6 +488,7 @@
       var photos = document.querySelectorAll('.row__photo img, .band__bg');
       var lines = document.querySelectorAll('.ticker__line');
       var steps = document.querySelector('.steps');
+      var wins = document.querySelectorAll('.screens__win');
       var ticking = false;
       function frame() {
         ticking = false;
@@ -474,6 +513,13 @@
           if (r.bottom < -100 || r.top > vh + 100) return;
           var start = parseFloat(el.dataset.start || '0');
           el.style.setProperty('--tx', (start + (vh - r.top) * parseFloat(el.dataset.speed)).toFixed(1) + 'px');
+        });
+        wins.forEach(function (el) {
+          var r = el.parentElement.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) return;
+          var t = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75)));
+          el.style.setProperty('--rx', ((1 - t) * 16).toFixed(2) + 'deg');
+          el.style.setProperty('--sc', (0.9 + t * 0.1).toFixed(4));
         });
         if (steps) {
           var s = steps.getBoundingClientRect();

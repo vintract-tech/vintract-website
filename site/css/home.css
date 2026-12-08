@@ -342,3 +342,36 @@ ul { padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) { .ai::before, .ai::after { animation: none; } }
 
 .hero .chips li:nth-child(4) { animation-delay: 1.25s; }
+
+/* ================= Product screens ================= */
+.screens { margin-top: calc(clamp(36px, 6vw, 88px) * -0.45); perspective: 1800px; }
+.screens.reveal { opacity: 1; transform: none; }
+.screens__win {
+  border-radius: 18px; overflow: hidden; background: #0b1020; border: 1px solid #1e293b;
+  box-shadow: 0 50px 90px -40px rgba(15, 23, 42, .65), 0 0 0 1px rgba(124, 58, 237, .12);
+  transform: rotateX(var(--rx, 0deg)) scale(var(--sc, 1)); transform-origin: 50% 100%; will-change: transform;
+}
+.screens__bar { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: #0b1020; color: #cbd5e1; }
+.screens__dots { display: flex; gap: 6px; flex: none; }
+.screens__dots i { width: 11px; height: 11px; border-radius: 50%; background: #334155; }
+.screens__dots i:nth-child(1) { background: #f87171; }
+.screens__dots i:nth-child(2) { background: #fbbf24; }
+.screens__dots i:nth-child(3) { background: #34d399; }
+.screens__tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.screens__tabs::-webkit-scrollbar { display: none; }
+.screens__tabs button {
+  font: inherit; font-size: 14px; font-weight: 700; color: #94a3b8; background: transparent; border: 0; cursor: pointer;
+  padding: 8px 14px; border-radius: 10px; white-space: nowrap; transition: background .2s ease, color .2s ease;
+}
+.screens__tabs button:hover { color: #fff; }
+.screens__tabs button.is-on { background: var(--brand); color: #fff; }
+.screens__note { margin-left: auto; flex: none; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #94a3b8; }
+.screens__view { position: relative; aspect-ratio: 1800 / 1125; background: #0f172a; }
+.screens__view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: opacity .35s ease; }
+.screens__view img.is-out { opacity: 0; }
+@media (max-width: 560px) {
+  .screens__note { display: none; }
+  .screens__bar { padding: 8px 10px; gap: 10px; }
+  .screens__tabs button { padding: 7px 11px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .screens__win { transform: none; } }
