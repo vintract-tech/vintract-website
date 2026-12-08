@@ -15,13 +15,13 @@
   <meta property="og:title" content="Vintract | We Digitise Your Factory. Low-Cost Industry 4.0" />
   <meta property="og:description" content="We understand how your plant runs, then build the exact system it needs: ERP, IoT tracking, TPM check sheets, EHS inspections, mobile apps. Deployed in weeks." />
   <meta property="og:url" content="https://vintract.com/" />
-  <meta property="og:image" content="https://vintract.com/assets/og.png" />
+  <meta property="og:image" content="https://vintract.com/assets/og-2026.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Vintract | We Digitise Your Factory. Low-Cost Industry 4.0" />
   <meta name="twitter:description" content="We understand how your plant runs, then build the exact system it needs. Deployed in weeks, not years." />
-  <meta name="twitter:image" content="https://vintract.com/assets/og.png" />
+  <meta name="twitter:image" content="https://vintract.com/assets/og-2026.jpg" />
 
   <!-- Favicon set. Vintract V-mark PNGs at multiple sizes so browsers pick the sharpest. -->
   <link rel="icon" type="image/x-icon" href="/assets/favicon-v3.ico" />
@@ -32,10 +32,10 @@
   <!-- Fonts: preconnect for the LCP -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Home page styles. Bump ?v on every change. -->
-  <link rel="stylesheet" href="/css/home.css?v=20261209c" />
+  <link rel="stylesheet" href="/css/home.css?v=20261209d" />
 
   <!-- Plausible: privacy-friendly, cookieless, GDPR/DPDP compliant. -->
   <script defer data-domain="vintract.com" src="https://plausible.io/js/script.js"></script>
@@ -141,10 +141,10 @@
         <span>VINTRACT</span>
       </a>
       <nav class="nav" id="nav" aria-label="Primary">
-        <a href="#products">Products</a>
-        <a href="#customers">Customers</a>
+        <a href="/jishu.html">Jishu</a>
+        <a href="/varuna.html">Varuna</a>
+        <a href="#platform">Factory ERP</a>
         <a href="#how">How we work</a>
-        <a href="#faq">FAQ</a>
         <a href="/contact.html">Contact</a>
       </nav>
       <div class="header__right">
@@ -226,7 +226,7 @@
                   <li>Turns your paper check sheet into a digital one</li>
                 </ul>
               </div>
-              <div class="row__cta"><a href="/contact.html" class="btn btn--brand">Book a Jishu demo</a></div>
+              <div class="row__cta"><a href="/contact.html" class="btn btn--brand">Book a Jishu demo</a><a href="/jishu.html" class="btn btn--line">More about Jishu</a></div>
             </div>
           </article>
 
@@ -264,7 +264,7 @@
                 <div class="ai__head"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6a3 3 0 0 0 1.9 1.9L21.4 11.4a.6.6 0 0 1 0 1.2l-5.6 1.9a3 3 0 0 0-1.9 1.9L12 22l-1.9-5.6a3 3 0 0 0-1.9-1.9L2.6 12.6a.6.6 0 0 1 0-1.2l5.6-1.9a3 3 0 0 0 1.9-1.9z"/></svg><span>AI photo check</span><small>Coming soon</small></div>
                 <p>AI compares today's photo with the reference photo and flags anything that does not match.</p>
               </div>
-              <div class="row__cta"><a href="/contact.html" class="btn btn--brand">Book a Varuna demo</a></div>
+              <div class="row__cta"><a href="/contact.html" class="btn btn--brand">Book a Varuna demo</a><a href="/varuna.html" class="btn btn--line">More about Varuna</a></div>
             </div>
           </article>
 
@@ -421,8 +421,8 @@
         <div>
           <h4>Products</h4>
           <ul>
-            <li><a href="#jishu">Jishu · TPM check sheets</a></li>
-            <li><a href="#varuna">Varuna · EHS inspections</a></li>
+            <li><a href="/jishu.html">Jishu · TPM check sheets</a></li>
+            <li><a href="/varuna.html">Varuna · EHS inspections</a></li>
             <li><a href="#platform">Factory ERP and IoT</a></li>
             <li><a href="#apps">Android apps</a></li>
           </ul>
@@ -444,93 +444,6 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var btn = document.getElementById('menu-btn'), nav = document.getElementById('nav');
-      btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('is-open');
-        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
-      nav.addEventListener('click', function (e) {
-        if (e.target.tagName === 'A') { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
-      });
-
-      // Product screens: the tabs swap the picture inside the window.
-      document.querySelectorAll('[data-screens]').forEach(function (box) {
-        var img = box.querySelector('img'), tabs = box.querySelectorAll('button');
-        tabs.forEach(function (tab) {
-          tab.addEventListener('click', function () {
-            if (tab.classList.contains('is-on')) return;
-            tabs.forEach(function (x) { x.classList.remove('is-on'); x.setAttribute('aria-selected', 'false'); });
-            tab.classList.add('is-on'); tab.setAttribute('aria-selected', 'true');
-            img.classList.add('is-out');
-            var next = new Image();
-            next.onload = function () { img.src = tab.dataset.src; img.alt = tab.dataset.alt; img.classList.remove('is-out'); };
-            next.src = tab.dataset.src;
-          });
-        });
-      });
-
-      // Sections animate in once, when they enter the screen.
-      var items = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('is-in'); }); }
-      else {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-        }, { rootMargin: '0px 0px -14% 0px' });
-        items.forEach(function (el) { io.observe(el); });
-      }
-
-      // Scroll-linked motion: progress bar, hero drift, photo parallax, sliding words.
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var progress = document.getElementById('progress'), header = document.getElementById('header');
-      var heroBg = document.getElementById('hero-bg'), heroIn = document.getElementById('hero-in');
-      var photos = document.querySelectorAll('.row__photo img, .band__bg');
-      var lines = document.querySelectorAll('.ticker__line');
-      var steps = document.querySelector('.steps');
-      var wins = document.querySelectorAll('.screens__win');
-      var ticking = false;
-      function frame() {
-        ticking = false;
-        var y = window.scrollY, vh = window.innerHeight;
-        var max = document.documentElement.scrollHeight - vh;
-        progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
-        header.classList.toggle('is-scrolled', y > 10);
-        if (y < vh * 1.2) {
-          heroBg.style.setProperty('--hy', (y * 0.28).toFixed(1) + 'px');
-          heroBg.style.setProperty('--hs', (1.08 + y * 0.00018).toFixed(4));
-          heroIn.style.setProperty('--ty', (y * -0.12).toFixed(1) + 'px');
-          heroIn.style.setProperty('--to', Math.max(0, 1 - y / (vh * 0.75)).toFixed(3));
-        }
-        photos.forEach(function (el) {
-          var r = el.parentElement.getBoundingClientRect();
-          if (r.bottom < -100 || r.top > vh + 100) return;
-          var off = (r.top + r.height / 2 - vh / 2) / vh;
-          el.style.setProperty('--py', (off * -r.height * 0.11).toFixed(1) + 'px');
-        });
-        lines.forEach(function (el) {
-          var r = el.parentElement.getBoundingClientRect();
-          if (r.bottom < -100 || r.top > vh + 100) return;
-          var start = parseFloat(el.dataset.start || '0');
-          el.style.setProperty('--tx', (start + (vh - r.top) * parseFloat(el.dataset.speed)).toFixed(1) + 'px');
-        });
-        wins.forEach(function (el) {
-          var r = el.parentElement.getBoundingClientRect();
-          if (r.bottom < -100 || r.top > vh + 100) return;
-          var t = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.75)));
-          el.style.setProperty('--rx', ((1 - t) * 16).toFixed(2) + 'deg');
-          el.style.setProperty('--sc', (0.9 + t * 0.1).toFixed(4));
-        });
-        if (steps) {
-          var s = steps.getBoundingClientRect();
-          steps.style.setProperty('--line', Math.max(0, Math.min(1, (vh * 0.85 - s.top) / (vh * 0.5))).toFixed(3));
-        }
-      }
-      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
-      frame();
-    })();
-  </script>
+  <script defer src="/js/site.js?v=20261209d"></script>
 </body>
 </html>
