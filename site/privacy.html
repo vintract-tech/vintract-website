@@ -55,7 +55,7 @@
     <ul>
       <li><strong class="text-slate-900">Account credentials.</strong> Your work email and password are sent to your Customer's Vintract backend to issue a signed token (JWT). The password is never stored on the device.</li>
       <li><strong class="text-slate-900">Session token.</strong> The JWT issued by your Customer's backend is stored locally in the device's secure storage (iOS Keychain / Android Keystore) so you don't need to log in every time. It is removed when you sign out.</li>
-      <li><strong class="text-slate-900">Workspace pointer.</strong> The workspace code you entered (e.g. "motley-hsr") and the resolved API base URL are stored locally so the App knows which backend to talk to.</li>
+      <li><strong class="text-slate-900">Workspace pointer.</strong> The workspace code you entered (e.g. "acme-blr") and the resolved API base URL are stored locally so the App knows which backend to talk to.</li>
       <li><strong class="text-slate-900">SKU scans.</strong> When you scan a barcode or type an SKU code, the value is sent to your Customer's backend to look up the item. We do not retain images from the camera.</li>
       <li><strong class="text-slate-900">Movement records.</strong> Receive-inward, move-to-floor, waste-log and production updates you submit are sent to your Customer's backend, attributed to your user account.</li>
     </ul>
