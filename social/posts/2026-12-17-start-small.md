@@ -3,7 +3,7 @@ date: 2026-12-17
 time: 10:00
 image: start-small.jpg
 channels: linkedin, facebook, instagram
-approved: false
+approved: true
 ---
 You do not need a full ERP to start with Industry 4.0.
 

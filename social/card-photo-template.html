@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Template for 1080 x 1080 post images over a photo. Opened with ?bg=file-url&tag=..&title=..&sub=..&points=a|b|c&pos=center -->
+<!-- Template for 1080 x 1080 post images over a photo. Opened with ?bg=file-url&tag=..&title=..&sub=..&points=a|b|c&pos=center&size=auto 70% (photo kept in the top part, clear of the text) -->
 <html><head><meta charset="utf-8" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800;900&display=swap" rel="stylesheet" />
 <style>
@@ -35,6 +35,7 @@
   const bg = document.getElementById("bg");
   bg.style.backgroundImage = `url("${q.get("bg")}")`;
   bg.style.backgroundPosition = q.get("pos") || "center";
+  if (q.get("size")) { bg.style.backgroundSize = q.get("size"); bg.style.backgroundRepeat = "no-repeat"; }
   for (const id of ["tag", "title", "sub"]) document.getElementById(id).textContent = q.get(id) || "";
   for (const p of (q.get("points") || "").split("|").filter(Boolean)) {
     const li = document.createElement("li"); li.textContent = p; document.getElementById("points").append(li);
