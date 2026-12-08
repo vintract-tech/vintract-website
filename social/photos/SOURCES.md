@@ -13,3 +13,16 @@ All photos are from Unsplash under the free Unsplash licence (commercial use all
 | welder.jpg | photo-1681407979977-ea6060c802f6 |
 | fireworks.jpg | photo-1503803508152-7790ae3cb125 |
 | sunrise-chimneys.jpg | photo-1752308417304-68cd559f5faf |
+
+## Website photos (`site/assets/photos/`)
+
+Kept separate from the post photos: the home page uses its own set.
+
+| File | Unsplash photo id |
+|---|---|
+| hero.webp | photo-1647427060118-4911c9821b82 |
+| jishu.webp | photo-1748640857973-93524ef0fe7d |
+| varuna.webp | photo-1690973692388-239878450c7b |
+| erp.webp | photo-1701328778019-e95dedbf5346 |
+| how.webp | photo-1717386255773-1e3037c81788 |
+| cta.webp | photo-1598302936625-6075fbd98dd7 |

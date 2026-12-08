@@ -6,6 +6,7 @@
   <title>Vintract | We Digitise Your Factory. Low-Cost Industry 4.0</title>
   <meta name="description" content="Vintract Tech Systems Private Limited builds low-cost Industry 4.0 and industrial automation systems, custom-made for each factory: ERP, IoT material tracking, Jishu TPM autonomous maintenance check sheets, Varuna EHS fire and safety equipment inspections. We understand your process first, then build around it. Clients include Hyundai Transys India." />
   <meta name="theme-color" content="#f8fafc" />
+  <link rel="preload" as="image" href="/assets/photos/hero.webp" />
   <link rel="canonical" href="https://vintract.com/" />
 
   <!-- Open Graph + Twitter -->
@@ -33,15 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Compiled Tailwind. Lean static CSS, no CDN runtime.
-       ?v query is a cache-buster. Bump on every CSS rebuild. -->
-  <link rel="stylesheet" href="/css/main.css?v=20261208a" />
-
-  <!-- GSAP for scroll animations. Async / defer to keep LCP clean. -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
-  <script defer src="/js/main.js?v=20260913b"></script>
+  <!-- Home page styles. Bump ?v on every change. -->
+  <link rel="stylesheet" href="/css/home.css?v=20261208m" />
 
   <!-- Plausible: privacy-friendly, cookieless, GDPR/DPDP compliant. -->
   <script defer data-domain="vintract.com" src="https://plausible.io/js/script.js"></script>
@@ -136,1082 +130,349 @@
   }
   </script>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased overflow-x-hidden">
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <!-- Skip-to-content for keyboard / screen-reader users -->
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-brand-600 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
-
-  <!-- Reading progress, thin gradient bar above the header -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <!-- Animated background grid, fixed, sits behind everything -->
-  <div class="bg-grid" aria-hidden="true">
-    <div class="bg-grid__layer bg-grid__layer--lines"></div>
-    <div class="bg-grid__layer bg-grid__layer--dots"></div>
-    <div class="bg-grid__scan" id="bg-scan"></div>
-    <!-- Value trend line: draws itself upward as the visitor scrolls the
-         page, red tip riding the end. White stroke so it stays a whisper
-         against the aurora. -->
-    <!-- Path geometry is built by JS from the real viewport. -->
-    <svg class="bg-trend">
-      <defs>
-        <linearGradient id="trendGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#8b5cf6" />
-          <stop offset="55%" stop-color="#7c3aed" />
-          <stop offset="100%" stop-color="#10b981" />
-        </linearGradient>
-      </defs>
-      <path id="bg-trend-line" class="bg-trend__line" fill="none" d="" />
-      <polygon id="bg-trend-tip" class="bg-trend__tip" points="0,-9 18,0 0,9" />
-    </svg>
-  </div>
-
-  <!-- Top nav: fully opaque static "shelf". Nothing visible behind it. -->
-  <header
-    style="background-color: #ffffff;"
-    class="fixed top-0 left-0 right-0 z-50 border-b border-slate-200 shadow-md shadow-slate-900/5"
-  >
-    <div class="w-full px-6 lg:px-10 h-12 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-3" aria-label="Vintract home">
-        <img src="/assets/vintract-mark-v3.png" alt="" class="w-8 h-8 rounded-lg" width="32" height="32" />
-        <span class="font-black tracking-[0.18em] text-slate-900 text-sm">VINTRACT</span>
+  <header class="header" id="header">
+    <div class="wrap">
+      <a href="#top" class="logo" aria-label="Vintract home">
+        <img src="/assets/vintract-mark-v3.png" alt="" width="34" height="34" />
+        <span>VINTRACT</span>
       </a>
-
-      <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-sm xl:text-base font-semibold text-slate-700" aria-label="Primary">
-        <a href="#platform"   class="hover:text-brand-600 transition">Platform</a>
-        <a href="#products"   class="hover:text-brand-600 transition">Products</a>
-        <a href="#customers"  class="hover:text-brand-600 transition">Customers</a>
-        <a href="#work"       class="hover:text-brand-600 transition">Work</a>
-        <a href="#mobile"     class="hover:text-brand-600 transition">Mobile</a>
-        <a href="#apps"       class="hover:text-brand-600 transition">Apps</a>
-        <a href="#ai"         class="hover:text-brand-600 transition">AI</a>
-        <a href="#mission"    class="hover:text-brand-600 transition">Mission</a>
-        <a href="/contact.html" class="hover:text-brand-600 transition">Contact</a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="#products">Products</a>
+        <a href="#customers">Customers</a>
+        <a href="#how">How we work</a>
+        <a href="#faq">FAQ</a>
+        <a href="/contact.html">Contact</a>
       </nav>
-
-      <a href="/contact.html" class="inline-flex shrink-0 whitespace-nowrap items-center gap-2 rounded-md bg-brand-600 hover:bg-brand-700 px-4 py-1.5 text-sm font-semibold text-white transition">
-        Book a demo
-        <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
+      <div class="header__right">
+        <a href="/contact.html" class="btn btn--brand btn--sm">Book a demo</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+      </div>
     </div>
   </header>
 
-  <!-- ============ CAPABILITIES MARQUEE ============ -->
-  <!-- Rides directly under the fixed header (mt-20 = header height) so
-       the two read as one bar. -->
-  <div class="marquee mt-12" aria-hidden="true">
-    <div class="marquee__track">
-      <div class="marquee__group">
-        <span class="marquee__item">Factory ERP</span>
-        <span class="marquee__item">IoT Material Tracking</span>
-        <span class="marquee__item">BOM-Driven Planning</span>
-        <span class="marquee__item">TPM Check Sheets</span>
-        <span class="marquee__item">EHS Inspections</span>
-        <span class="marquee__item">Face Attendance</span>
-        <span class="marquee__item">Vendor Analytics</span>
-        <span class="marquee__item">Low-Cost Industry 4.0</span>
-        <span class="marquee__item">Deployed In Weeks</span>
-      </div>
-      <div class="marquee__group">
-        <span class="marquee__item">Factory ERP</span>
-        <span class="marquee__item">IoT Material Tracking</span>
-        <span class="marquee__item">BOM-Driven Planning</span>
-        <span class="marquee__item">TPM Check Sheets</span>
-        <span class="marquee__item">EHS Inspections</span>
-        <span class="marquee__item">Face Attendance</span>
-        <span class="marquee__item">Vendor Analytics</span>
-        <span class="marquee__item">Low-Cost Industry 4.0</span>
-        <span class="marquee__item">Deployed In Weeks</span>
-      </div>
-    </div>
-  </div>
-
   <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section id="top" class="relative pt-14 pb-8">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 w-full text-center">
-      <div class="mx-auto max-w-5xl">
-        <div class="hero-eyebrow inline-flex items-center gap-2 rounded-full border border-brand-600/20 bg-white/70 px-4 py-1.5 text-sm font-medium text-slate-700 mb-6 backdrop-blur">
-          <span class="w-1.5 h-1.5 rounded-full bg-accent-500 animate-pulse"></span>
-          Low-Cost Industry 4.0 · Custom-Built For Your Factory
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <img class="hero__bg" id="hero-bg" src="/assets/photos/hero.webp" alt="Robots at work on a factory assembly line" width="2200" height="1467" fetchpriority="high" />
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="wrap hero__in" id="hero-in">
+        <span class="tag">Low-cost Industry 4.0</span>
+        <h1 aria-label="We digitise your factory."><span class="w" style="--i:0"><span>We</span></span> <span class="w" style="--i:1"><span>digitise</span></span> <span class="w" style="--i:2"><span>your</span></span> <span class="w" style="--i:3"><span><em>factory.</em></span></span></h1>
+        <p class="hero__sub">We walk your floor, understand how your plant runs, and build the exact system it needs. Live in weeks, not years.</p>
+        <div class="hero__cta">
+          <a href="/contact.html" class="btn btn--amber">Book a 30-minute demo</a>
+          <a href="#products" class="btn btn--ghost">See what we build</a>
         </div>
-        <h1 class="hero-title text-5xl md:text-6xl xl:text-7xl font-black tracking-tight leading-[1.05] text-slate-900 mb-6 lg:whitespace-nowrap">
-          We <span id="hero-rotator" class="hero-gradient-text bg-gradient-to-r from-brand-600 via-brand-500 to-accent-500 bg-clip-text text-transparent">digitise</span> your factory.
-        </h1>
-        <p class="hero-sub mx-auto max-w-3xl text-xl md:text-2xl text-slate-600 mb-8 leading-relaxed">
-          We don't sell boxed software. We walk your floor, understand how your
-          plant actually runs, and build the exact system it needs:
-          <span class="font-semibold text-slate-900">deployed in weeks, not years.</span>
-        </p>
-        <div class="hero-cta flex flex-wrap items-center justify-center gap-3">
-          <a href="/contact.html" class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-700 hover:to-brand-600 px-6 py-3.5 text-base font-bold text-white shadow-xl shadow-brand-600/40 ring-1 ring-white/20 transition">
-            Book a 30-min demo
-            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#platform" class="inline-flex items-center gap-2 rounded-full border border-slate-300 hover:border-brand-600/40 bg-white hover:bg-white/80 px-6 py-3.5 text-base font-semibold text-slate-700 hover:text-slate-900 shadow-sm transition">
-            See what we build
-          </a>
-        </div>
+        <ul class="chips">
+          <li>Built around your plant</li>
+          <li>Phone, QR code, live dashboard</li>
+          <li>One team, one bill</li>
+        </ul>
+        <span class="scroll-cue" aria-hidden="true"></span>
+      </div>
+    </section>
 
-        <div class="hero-stats mt-10 mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl">
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-slate-900 tabular-nums" data-counter="100" data-counter-suffix="%">0</div>
-            <div class="text-sm uppercase tracking-wider text-slate-500 mt-1">Real-time ledger</div>
-          </div>
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-slate-900 tabular-nums" data-counter="6" data-counter-suffix=" wks">0</div>
-            <div class="text-sm uppercase tracking-wider text-slate-500 mt-1">Typical deploy</div>
-          </div>
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-slate-900 tabular-nums" data-counter="99" data-counter-suffix="%">0</div>
-            <div class="text-sm uppercase tracking-wider text-slate-500 mt-1">Backend uptime</div>
-          </div>
-          <div>
-            <div class="text-3xl md:text-4xl font-bold text-slate-900 tabular-nums" data-counter="2" data-counter-suffix=" apps">0</div>
-            <div class="text-sm uppercase tracking-wider text-slate-500 mt-1">Web + mobile</div>
-          </div>
+    <!-- ============ CUSTOMERS ============ -->
+    <section class="trust" id="customers">
+      <div class="wrap">
+        <div class="trust__row">
+          <span class="trust__label">On real factory floors</span>
+          <div class="trust__item"><b>Hyundai Transys India</b><span>Automotive · Andhra Pradesh · Jishu check sheets</span></div>
+          <div class="trust__item"><b>Motley Appliances</b><span>Home appliances · Hosur, Tamil Nadu · Factory ERP and IoT</span></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ============ CUSTOMERS ============ -->
-  <!-- Logo slot: put the official file in site/assets/customers/ and swap the
-       .customer__mark span for <img class="customer__logo" src="..." alt="...">. -->
-  <section id="customers" class="relative pt-6 pb-10">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="text-center mb-6 reveal">
-        <div class="text-xs uppercase tracking-[0.3em] text-slate-500">Our customers</div>
-        <h2 class="mt-3 text-2xl md:text-3xl font-bold leading-tight text-slate-900">Running on real factory floors.</h2>
-      </div>
-      <div class="grid sm:grid-cols-2 gap-5 max-w-4xl mx-auto reveal">
-        <a href="#work" class="customer">
-          <span class="customer__mark customer__mark--navy">HYUNDAI <span class="font-medium">TRANSYS</span></span>
-          <span class="customer__meta">
-            <span class="customer__name">Hyundai Transys India</span>
-            <span class="customer__what">Automotive · Andhra Pradesh · Jishu check sheets</span>
-          </span>
-        </a>
-        <a href="#work" class="customer">
-          <span class="customer__mark customer__mark--slate">MOTLEY</span>
-          <span class="customer__meta">
-            <span class="customer__name">Motley Appliances</span>
-            <span class="customer__what">Home appliances · Hosur, Tamil Nadu · Factory ERP + IoT</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ MISSION + VISION ============ -->
-  <section id="mission" class="relative pt-8 pb-20">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="grid md:grid-cols-2 gap-10 md:gap-14">
-        <div class="reveal">
-          <div class="text-xs uppercase tracking-[0.3em] text-brand-600 mb-4">Mission</div>
-          <h2 class="text-3xl md:text-4xl font-bold leading-tight text-slate-900">
-            Bring Industry 4.0 to SMB manufacturers, without an SAP licence.
-          </h2>
-          <p class="mt-6 text-slate-600 leading-relaxed text-lg">
-            Mid-sized factories still run on hand-written registers, group chats and
-            generic accounting tools. Enterprise ERPs assume a CFO and a six-figure
-            implementation budget. Vintract closes that gap with low-cost industrial
-            automation: the same operational backbone at one-tenth the price, deployed
-            in weeks not years.
-          </p>
+    <!-- ============ PRODUCTS ============ -->
+    <section class="section" id="products">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="tag tag--soft">What we build</span>
+          <h2>Replace one paper register. Or run the whole plant.</h2>
+          <p>Start with the workflow that hurts most and expand only when it earns its keep.</p>
         </div>
-        <div class="reveal">
-          <div class="text-xs uppercase tracking-[0.3em] text-accent-500 mb-4">Vision</div>
-          <h2 class="text-3xl md:text-4xl font-bold leading-tight text-slate-900">
-            Every part on every line, scanned, traced and ledgered in real time.
-          </h2>
-          <p class="mt-6 text-slate-600 leading-relaxed text-lg">
-            The shop floor becomes a queryable system: every barcode scan, every component
-            substitution, every reject. AI models trained on that ledger surface shortages
-            before they happen and anomalies before they ship.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ PLATFORM ============ -->
-  <section id="platform" class="relative py-20 overflow-hidden">
-    <div class="platform-bg" aria-hidden="true"></div>
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10 relative">
-      <div class="max-w-2xl mb-20 reveal">
-        <div class="text-xs uppercase tracking-[0.3em] text-brand-600 mb-4">What We Build</div>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tight text-slate-900">
-          The full stack.<br />Floor to forecast.
-        </h2>
-        <p class="mt-6 text-slate-600 text-lg leading-relaxed">
-          Whatever your plant needs, we build it on a proven stack: edge devices on the
-          stations, FastAPI backend, Postgres ledger, web and mobile apps, AWS-native
-          infrastructure. One team, one bill, one support line.
-        </p>
-      </div>
+        <div class="rows">
 
-      <div class="platform-cards-wrapper relative">
-        <svg class="platform-connector hidden md:block" aria-hidden="true" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="connGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#a78bfa" />
-              <stop offset="50%" stop-color="#34d399" />
-              <stop offset="100%" stop-color="#a78bfa" />
-            </linearGradient>
-          </defs>
-          <path class="platform-connector__path" stroke="url(#connGrad)" stroke-width="2" fill="none" />
-          <circle class="platform-connector__dot" r="4" fill="#34d399" />
-        </svg>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <article class="card reveal group">
-            <div class="card__icon bg-gradient-to-br from-brand-500/20 to-brand-600/0">
-              <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-brand-400" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7v10M7 4v16M11 7v10M15 4v16M19 7v10"/></svg>
+          <!-- Jishu -->
+          <article class="row reveal" id="jishu">
+            <div class="row__photo">
+              <img src="/assets/photos/jishu.webp" alt="A machine operator working at a lathe" width="1500" height="1000" loading="lazy" />
+              <div class="row__caption"><span class="dot"></span><b>In daily use at Hyundai Transys India</b></div>
             </div>
-            <h3 class="card__title">Live material tracking</h3>
-            <p class="card__body">
-              Per-station Raspberry Pis publish barcode scans to AWS IoT Core; a Lambda
-              writes to Postgres in under 500 ms. Stock, traceability and quality events all
-              hit the same ledger. No batch sync, no end-of-day reconciliation.
-            </p>
-            <ul class="card__list">
-              <li>Barcode + QR + IoT scans</li>
-              <li>Real-time on-hand per SKU</li>
-              <li>Full part-to-finished-good lineage</li>
-            </ul>
+            <div class="row__text">
+              <span class="tag">TPM · Autonomous maintenance</span>
+              <h3>Jishu</h3>
+              <p class="row__lead">Digital Jishu Hozen check sheets, machine by machine.</p>
+              <p class="row__body">The operator scans the QR code on the machine and the check sheet opens on the phone.</p>
+              <ul class="ticks">
+                <li>QR check sheets with photos</li>
+                <li>Readings checked against limits</li>
+                <li>Abnormalities escalate on their own</li>
+                <li>Live plan versus actual, every shift</li>
+                <li>Monthly sheets, ready to print</li>
+                <li>English and Telugu, any phone</li>
+              </ul>
+              <div class="row__cta"><a href="/contact.html" class="btn btn--brand">Book a Jishu demo</a></div>
+            </div>
           </article>
 
-          <article class="card reveal group">
-            <div class="card__icon bg-gradient-to-br from-accent-500/20 to-accent-500/0">
-              <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-accent-400" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+          <!-- Varuna -->
+          <article class="row row--flip reveal" id="varuna">
+            <div class="row__photo">
+              <img src="/assets/photos/varuna.webp" alt="Fire protection valves and pipework in a plant" width="1500" height="1000" loading="lazy" />
+              <div class="row__caption"><span class="dot"></span><b>Audit-ready records, no paper registers</b></div>
             </div>
-            <h3 class="card__title">BOM-driven production</h3>
-            <p class="card__body">
-              Define products and their bills-of-materials once. Feasibility check explodes
-              the BOM against live stock and vendor lead times before you commit to an order:
-              "100 cookers by Friday? 200 stainless discs short, 21-day lead."
-            </p>
-            <ul class="card__list">
-              <li>Bills of materials with scrap factor</li>
-              <li>Feasibility &amp; shortage analysis</li>
-              <li>Vendor lead-time aware ETA</li>
-            </ul>
+            <div class="row__text">
+              <span class="tag">EHS · Fire and safety inspection</span>
+              <h3>Varuna</h3>
+              <p class="row__lead">Every extinguisher, hydrant and alarm inspected, with proof.</p>
+              <p class="row__body">Each piece of safety equipment carries a QR label. Anything that fails is tracked until it is closed.</p>
+              <ul class="ticks">
+                <li>Monthly schedule, digital sign-offs</li>
+                <li>A photo for every checkpoint</li>
+                <li>Location stamp on each inspection</li>
+                <li>Observations with owner and date</li>
+                <li>Coverage and close-out dashboard</li>
+                <li>Excel, PDF, Word and PowerPoint</li>
+              </ul>
+              <div class="row__cta"><a href="/contact.html" class="btn btn--brand">Book a Varuna demo</a></div>
+            </div>
           </article>
 
-          <article class="card reveal group">
-            <div class="card__icon bg-gradient-to-br from-fuchsia-500/20 to-fuchsia-500/0">
-              <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-fuchsia-400" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+          <!-- Factory ERP -->
+          <article class="row reveal" id="platform">
+            <div class="row__photo">
+              <img src="/assets/photos/erp.webp" alt="Conveyor lines moving cartons through a warehouse" width="1500" height="843" loading="lazy" />
+              <div class="row__caption"><span class="dot"></span><b>Built for Motley Appliances, Hosur</b></div>
             </div>
-            <h3 class="card__title">Vendors, waste &amp; reports</h3>
-            <p class="card__body">
-              Vendor profiles with quality scorecards, waste log against specific SKUs and
-              production orders, XLSX-exportable reports with charts. Low-stock email alerts
-              with role-based recipient lists.
-            </p>
-            <ul class="card__list">
-              <li>Roles, audit log, email alerts</li>
-              <li>Vendor quality scorecards</li>
-              <li>Pi fleet provisioning via Ansible</li>
-            </ul>
+            <div class="row__text" id="work">
+              <span class="tag">Custom build · Factory ERP and IoT</span>
+              <h3>Your plant, live.</h3>
+              <p class="row__lead">Stock, production and people on one ledger, updated with every scan.</p>
+              <p class="row__body">Scanning stations on the floor, a web dashboard for the office and Android apps for the team.</p>
+              <ul class="ticks">
+                <li>Barcode and QR stock, in real time</li>
+                <li>BOM-driven production planning</li>
+                <li>Shortage check before you commit</li>
+                <li>Face-recognition attendance</li>
+                <li>Vendor scorecards and waste log</li>
+                <li>Low-stock alerts and reports</li>
+              </ul>
+              <div class="row__cta"><a href="/contact.html" class="btn btn--brand">Scope your plant</a></div>
+            </div>
           </article>
+
         </div>
       </div>
+    </section>
+
+    <!-- ============ SCROLL TICKER ============ -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__line" data-speed="-0.45">Factory ERP<i>·</i>IoT tracking<i>·</i>TPM check sheets<i>·</i>EHS inspections<i>·</i>Face attendance<i>·</i>Factory ERP<i>·</i>IoT tracking</div>
+      <div class="ticker__line ticker__line--outline" data-speed="0.45" data-start="-1400">Live in weeks<i>·</i>Built for your plant<i>·</i>One team, one bill<i>·</i>Live in weeks<i>·</i>Built for your plant<i>·</i>One team, one bill</div>
     </div>
-  </section>
 
-  <!-- ============ PRODUCTS ============ -->
-  <section id="products" class="relative py-20 bg-white/40 border-y border-slate-200">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="max-w-2xl mb-14 reveal">
-        <div class="text-xs uppercase tracking-[0.3em] text-brand-600 mb-4">Products</div>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tight text-slate-900">
-          Two products.<br />Ready for your plant.
-        </h2>
-        <p class="mt-6 text-slate-600 text-lg leading-relaxed">
-          Not every plant needs a full ERP. Jishu and Varuna each replace one paper
-          register with a phone, a QR code and a live dashboard. Start with one,
-          go live in weeks.
-        </p>
-      </div>
-
-      <!-- Jishu -->
-      <article id="jishu" class="product reveal">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div class="lg:col-span-7">
-            <div class="inline-flex items-center gap-2 rounded-full border border-brand-600/20 bg-brand-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-brand-700">
-              TPM · Autonomous Maintenance
-            </div>
-            <h3 class="mt-4 text-3xl md:text-4xl font-black tracking-tight text-slate-900">Jishu</h3>
-            <p class="mt-2 text-xl font-semibold text-slate-700">Digital Jishu Hozen check sheets, machine by machine.</p>
-            <p class="mt-4 text-slate-600 text-lg leading-relaxed">
-              The operator scans the QR code on the machine and the check sheet opens on
-              the phone. Every reading is checked against its limits, every miss is
-              escalated, and every shift has a live plan-versus-actual board.
-            </p>
-            <ul class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-slate-700">
-              <li class="product__point">QR check sheets with photo evidence</li>
-              <li class="product__point">Readings checked against limits</li>
-              <li class="product__point">Abnormalities with automatic escalation</li>
-              <li class="product__point">Shift-wise work allotment</li>
-              <li class="product__point">Live plan-versus-actual boards</li>
-              <li class="product__point">Monthly sheets, ready to print</li>
-              <li class="product__point">Check sheet builder with revision history</li>
-              <li class="product__point">English and Telugu, works on any phone</li>
-            </ul>
-            <div class="mt-8 flex flex-wrap items-center gap-4">
-              <a href="/contact.html" class="inline-flex items-center gap-2 rounded-md bg-brand-600 hover:bg-brand-700 px-5 py-2.5 text-sm font-bold text-white transition">
-                Book a Jishu demo
-                <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </a>
-              <span class="text-sm text-slate-500">In daily use at Hyundai Transys India</span>
-            </div>
+    <!-- ============ APPS ============ -->
+    <section class="section section--soft" id="apps">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="tag tag--soft">Android apps</span>
+          <h2>An app for every person on the floor.</h2>
+        </div>
+        <div class="apps reveal" id="mobile">
+          <div class="app">
+            <div class="app__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+            <h3>Vintract Punch</h3>
+            <p>Face-recognition attendance kiosk for the factory gate. Works offline.</p>
+            <small>The gate</small>
           </div>
-
-          <div class="lg:col-span-5">
-            <div class="relative mx-auto w-full max-w-[270px]">
-              <div class="aspect-[9/19] rounded-[2rem] border border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 p-2.5 shadow-2xl shadow-brand-600/30">
-                <div class="h-full w-full rounded-[1.6rem] bg-gradient-to-br from-white via-slate-50 to-slate-100 flex flex-col p-4 overflow-hidden">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="text-slate-900 font-bold text-xs">Foam Press 02</span>
-                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-brand-500/10 text-brand-700 border border-brand-600/20">SHIFT A</span>
-                  </div>
-                  <div class="text-[9px] uppercase tracking-wider text-slate-500 mb-2">Daily Check Sheet · 7 of 12</div>
-                  <div class="h-1.5 rounded-full bg-slate-200 overflow-hidden mb-3">
-                    <div class="h-full w-[58%] rounded-full bg-gradient-to-r from-brand-500 to-accent-500"></div>
-                  </div>
-                  <div class="space-y-1.5">
-                    <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                      <div>
-                        <div class="text-[10px] font-semibold text-slate-800">Guard And Covers</div>
-                        <div class="text-[9px] text-slate-400">D05 · No damage</div>
-                      </div>
-                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">OK</span>
-                    </div>
-                    <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                      <div>
-                        <div class="text-[10px] font-semibold text-slate-800">Hydraulic Oil Level</div>
-                        <div class="text-[9px] text-slate-400">D06 · Between marks</div>
-                      </div>
-                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">OK</span>
-                    </div>
-                  </div>
-                  <div class="mt-2 rounded-xl bg-white border-2 border-brand-500/40 p-2.5 shadow-lg shadow-brand-600/10">
-                    <div class="text-[10px] font-bold text-slate-900">D07 · Air Pressure</div>
-                    <div class="text-[9px] text-slate-500 mb-2">Standard 0.40 to 0.80 MPa</div>
-                    <div class="rounded-lg bg-rose-50 border border-rose-200 h-9 flex items-center justify-between px-2.5">
-                      <span class="text-sm font-extrabold text-rose-600">0.32</span>
-                      <span class="text-[9px] font-bold text-rose-600">MPa · BELOW LIMIT</span>
-                    </div>
-                    <div class="mt-2 grid grid-cols-2 gap-1.5">
-                      <div class="rounded-lg border border-slate-200 h-7 flex items-center justify-center text-[10px] font-bold text-slate-400">OK</div>
-                      <div class="rounded-lg bg-rose-600 h-7 flex items-center justify-center text-[10px] font-bold text-white">NOT OK</div>
-                    </div>
-                  </div>
-                  <div class="mt-2 rounded-lg bg-white/60 border border-dashed border-slate-300 px-2.5 py-1.5 flex items-center justify-between">
-                    <div>
-                      <div class="text-[10px] font-semibold text-slate-500">Coolant Level</div>
-                      <div class="text-[9px] text-slate-400">D08 · Above minimum</div>
-                    </div>
-                    <span class="text-[9px] font-bold text-slate-400">NEXT</span>
-                  </div>
-                  <div class="mt-auto w-full rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 h-9 flex items-center justify-center">
-                    <span class="text-white text-[11px] font-bold">Next Check Point</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product__float product__float--left">
-                <div class="text-[10px] uppercase tracking-wider text-rose-600 font-bold">Abnormality Raised</div>
-                <div class="text-xs font-semibold text-slate-900 mt-0.5">Air pressure 0.32 MPa</div>
-                <div class="text-[10px] text-slate-500 mt-0.5">Supervisor notified · 30 min to escalate</div>
-              </div>
-            </div>
+          <div class="app">
+            <div class="app__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg></div>
+            <h3>Vintract Ops</h3>
+            <p>Scan to receive stock, move material to the floor and run production orders.</p>
+            <small>The store</small>
+          </div>
+          <div class="app">
+            <div class="app__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Vintract People</h3>
+            <p>Attendance, payslips, documents and profile on the employee's own phone.</p>
+            <small>The team</small>
           </div>
         </div>
-      </article>
+        <div class="apps__foot reveal">
+          <a href="/contact.html" class="btn btn--line">Request the apps</a>
+          <p>We install the apps for your team as part of the rollout.</p>
+        </div>
+      </div>
+    </section>
 
-      <!-- Varuna -->
-      <article id="varuna" class="product reveal mt-10">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div class="lg:col-span-5 order-2 lg:order-1">
-            <div class="relative mx-auto w-full max-w-[270px]">
-              <div class="aspect-[9/19] rounded-[2rem] border border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 p-2.5 shadow-2xl shadow-sky-600/30">
-                <div class="h-full w-full rounded-[1.6rem] bg-gradient-to-br from-white via-slate-50 to-slate-100 flex flex-col p-4 overflow-hidden">
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="text-slate-900 font-bold text-xs">CO2 Extinguisher</span>
-                    <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">QR VERIFIED</span>
-                  </div>
-                  <div class="text-[9px] uppercase tracking-wider text-slate-500 mb-3">FE-0142 · Paint Shop, Bay 3</div>
-                  <div class="grid grid-cols-2 gap-2 mb-3">
-                    <div>
-                      <div class="aspect-[4/3] rounded-lg bg-gradient-to-br from-slate-200 to-slate-100 border border-slate-200 flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-slate-400" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V5a1 1 0 0 1 1-1h3l3 2"/><rect x="8" y="7" width="7" height="14" rx="2.5"/><path d="M10 12h3"/></svg>
-                      </div>
-                      <div class="mt-1 text-[8px] uppercase tracking-wider text-slate-500 text-center">Reference</div>
-                    </div>
-                    <div>
-                      <div class="aspect-[4/3] rounded-lg bg-gradient-to-br from-sky-100 to-sky-50 border-2 border-sky-400/60 flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-sky-600" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                      </div>
-                      <div class="mt-1 text-[8px] uppercase tracking-wider text-sky-700 text-center font-bold">Today's Photo</div>
-                    </div>
-                  </div>
-                  <div class="space-y-1.5">
-                    <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                      <div class="text-[10px] font-semibold text-slate-800">Safety Pin And Seal</div>
-                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">OK</span>
-                    </div>
-                    <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                      <div class="text-[10px] font-semibold text-slate-800">Hose And Horn</div>
-                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">OK</span>
-                    </div>
-                    <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                      <div class="text-[10px] font-semibold text-slate-800">Body And Label</div>
-                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">OK</span>
-                    </div>
-                    <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                      <div class="text-[10px] font-semibold text-slate-800">Access Clear</div>
-                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">OK</span>
-                    </div>
-                    <div class="rounded-lg bg-white border border-rose-200 px-2.5 py-1.5 flex items-center justify-between">
-                      <div>
-                        <div class="text-[10px] font-semibold text-slate-800">Cylinder Weight</div>
-                        <div class="text-[9px] text-rose-600">Weight loss above limit</div>
-                      </div>
-                      <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200">NOT OK</span>
-                    </div>
-                  </div>
-                  <div class="mt-auto w-full rounded-lg bg-gradient-to-r from-sky-600 to-sky-500 h-9 flex items-center justify-center">
-                    <span class="text-white text-[11px] font-bold">Submit Inspection</span>
-                  </div>
-                </div>
-              </div>
-              <div class="product__float product__float--right">
-                <div class="text-[10px] uppercase tracking-wider text-sky-700 font-bold">Observation Opened</div>
-                <div class="text-xs font-semibold text-slate-900 mt-0.5">FE-0142 · Refill cylinder</div>
-                <div class="text-[10px] text-slate-500 mt-0.5">Owner assigned · Target date set</div>
-              </div>
-            </div>
+    <!-- ============ HOW WE WORK ============ -->
+    <section class="band band--how" id="how">
+      <img class="band__bg" src="/assets/photos/how.webp" alt="" width="2000" height="1334" loading="lazy" />
+      <div class="band__shade" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="tag">How we work</span>
+          <h2>Weeks, not years.</h2>
+          <p>A focused workflow ships in about three weeks. A full ERP with scanning stations lands in about six.</p>
+        </div>
+        <div class="steps reveal">
+          <div class="step"><b>01</b><h3>Walk the floor</h3><p>We learn how your plant runs and scope the work.</p></div>
+          <div class="step"><b>02</b><h3>Set it up</h3><p>Cloud, devices and your own web address, ready to use.</p></div>
+          <div class="step"><b>03</b><h3>Load your data</h3><p>Machines, items, people and roles. Operators trained.</p></div>
+          <div class="step"><b>04</b><h3>Go live</h3><p>First scan on the floor, with support throughout.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="tag tag--soft">FAQ</span>
+          <h2>Straight answers.</h2>
+        </div>
+        <div class="faq reveal">
+          <details open>
+            <summary>What does Industry 4.0 cost for a small factory?</summary>
+            <p>A fraction of an enterprise ERP. You pay only for what we build for your plant, and most deployments go live for less than the annual maintenance fee of a legacy system. Ask us for a quote sized to your plant.</p>
+          </details>
+          <details>
+            <summary>Can we start with one workflow instead of a full ERP?</summary>
+            <p>Yes. Hyundai Transys India started with digital autonomous maintenance check sheets alone. Pick the workflow that hurts most, digitise it, and expand from there.</p>
+          </details>
+          <details>
+            <summary>How long does deployment take?</summary>
+            <p>Weeks, not years. A focused workflow ships in about three weeks. A full ERP rollout, including scanning stations on the floor, typically lands in about six weeks.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="band band--cta" id="contact">
+      <img class="band__bg" src="/assets/photos/cta.webp" alt="A worker grinding steel with sparks flying" width="2000" height="1333" loading="lazy" />
+      <div class="band__shade" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="cta reveal">
+          <span class="tag">Get in touch</span>
+          <h2>Still running on paper or WhatsApp?</h2>
+          <p>Show us the workflow. We will show you a live system in 30 minutes.</p>
+          <div class="cta__actions">
+            <a href="/contact.html" class="btn btn--amber">Book a demo</a>
+            <a href="tel:+918792508034" class="btn btn--ghost">+91 87925 08034</a>
+            <a href="mailto:admin@vintract.com" class="btn btn--ghost">admin@vintract.com</a>
           </div>
-
-          <div class="lg:col-span-7 order-1 lg:order-2">
-            <div class="inline-flex items-center gap-2 rounded-full border border-sky-600/20 bg-sky-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sky-700">
-              EHS · Fire And Safety Inspection
-            </div>
-            <h3 class="mt-4 text-3xl md:text-4xl font-black tracking-tight text-slate-900">Varuna</h3>
-            <p class="mt-2 text-xl font-semibold text-slate-700">Every extinguisher, hydrant and alarm inspected, with proof.</p>
-            <p class="mt-4 text-slate-600 text-lg leading-relaxed">
-              Each piece of safety equipment carries a QR label. The inspector scans it,
-              answers the checklist with a photo for every checkpoint, and anything that
-              fails becomes an observation that is tracked until it is closed.
-            </p>
-            <ul class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-slate-700">
-              <li class="product__point product__point--sky">Master monthly schedule with digital sign-offs</li>
-              <li class="product__point product__point--sky">QR label on every piece of equipment</li>
-              <li class="product__point product__point--sky">Photo per checkpoint, beside a reference photo</li>
-              <li class="product__point product__point--sky">Location stamp on every inspection</li>
-              <li class="product__point product__point--sky">Observations with owner and target date</li>
-              <li class="product__point product__point--sky">Close-out with note and photo</li>
-              <li class="product__point product__point--sky">Coverage and close-out dashboard</li>
-              <li class="product__point product__point--sky">Reports in Excel, PDF, Word and PowerPoint</li>
-            </ul>
-            <div class="mt-8 flex flex-wrap items-center gap-4">
-              <a href="/contact.html" class="inline-flex items-center gap-2 rounded-md bg-sky-600 hover:bg-sky-700 px-5 py-2.5 text-sm font-bold text-white transition">
-                Book a Varuna demo
-                <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </a>
-              <span class="text-sm text-slate-500">Audit-ready records, no paper registers</span>
-            </div>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- ============ WORK ============ -->
-  <section id="work" class="relative py-20">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="max-w-2xl mb-16 reveal">
-        <div class="text-xs uppercase tracking-[0.3em] text-brand-600 mb-4">Work</div>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tight text-slate-900">
-          Proven on real factory floors.
-        </h2>
-        <p class="mt-6 text-slate-600 text-lg leading-relaxed">
-          Two live deployments, two very different problems. The same team and the same
-          stack, scoped to what the plant actually needs: a complete ERP, or one focused
-          workflow that still lives on paper today.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-6">
-        <article class="card reveal group">
-          <div class="text-xs uppercase tracking-wider text-slate-500 mb-3">Home Appliances · Hosur, Tamil Nadu</div>
-          <h3 class="card__title">Factory ERP + IoT for Motley Appliances</h3>
-          <p class="card__body">
-            The complete operational backbone for an appliance plant: barcode-scanned live
-            inventory, BOM-driven production planning, stage-by-stage floor tracking, HR
-            with face-recognition attendance, vendor and waste analytics. Web dashboard
-            plus operator and employee mobile apps, all running in production.
-          </p>
-          <ul class="card__list">
-            <li>Full ERP Scope, One Vendor</li>
-            <li>Per-Station IoT Scanning</li>
-            <li>Face-Recognition Attendance Kiosk</li>
-          </ul>
-        </article>
-
-        <article class="card reveal group">
-          <div class="text-xs uppercase tracking-wider text-slate-500 mb-3">Automotive · Andhra Pradesh</div>
-          <h3 class="card__title">Jishu Hozen check sheets for Hyundai Transys India</h3>
-          <p class="card__body">
-            Digital autonomous maintenance (TPM) for an automotive components plant.
-            Operators scan a QR code at the machine, run guided check sheets with photo
-            evidence, and out-of-range readings raise abnormalities with an automatic
-            escalation chain. Live plan-versus-actual boards for every shift, in English
-            and Telugu.
-          </p>
-          <ul class="card__list">
-            <li>Go-Live In Three Weeks</li>
-            <li>QR Check Sheets, Selfie-Verified Tasks</li>
-            <li>Automatic Abnormality Escalation</li>
-          </ul>
-        </article>
-      </div>
-
-      <p class="mt-10 text-slate-600 reveal">
-        Have a workflow that still runs on paper or WhatsApp?
-        <a href="/contact.html" class="font-semibold text-brand-600 hover:text-brand-700">Tell us about it</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ MOBILE APP ============ -->
-  <section id="mobile" class="relative py-20 bg-white/40 border-y border-slate-200">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-4 reveal">
-          <div class="text-xs uppercase tracking-[0.3em] text-brand-600 mb-4">Mobile</div>
-          <h2 class="text-3xl md:text-4xl font-bold leading-tight text-slate-900">
-            A universal Android app for the operator on the floor.
-          </h2>
-          <p class="mt-6 text-slate-600 text-lg leading-relaxed">
-            One binary, many factories. The operator types a workspace code at login and the
-            app resolves their company's backend automatically. No app-per-customer rebuild.
-          </p>
-
-          <ul class="mt-8 space-y-3 text-slate-700">
-            <li class="flex items-start gap-3">
-              <span class="mt-1 w-2 h-2 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 shrink-0"></span>
-              <span>Scan an SKU and see live stock, vendor, threshold, history.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-1 w-2 h-2 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 shrink-0"></span>
-              <span>Receive inward and move stock to floor with scan + qty.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-1 w-2 h-2 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 shrink-0"></span>
-              <span>Production orders: start, save progress, mark complete.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="mt-1 w-2 h-2 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 shrink-0"></span>
-              <span>Waste log with reason picker that automatically decrements stock.</span>
-            </li>
-          </ul>
-
-          <!-- App store badges -->
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <!-- Google Play (live as direct APK while we're in internal testing) -->
-            <a
-              href="https://expo.dev/artifacts/eas/qtuuqrBmZQ49T2aC3u6E3R.apk"
-              class="group inline-flex items-center gap-3 rounded-xl border border-white/15 bg-black/70 hover:bg-black px-4 py-2.5 transition shadow-lg shadow-brand-700/20 ring-1 ring-white/5"
-              aria-label="Get the Android app"
-            >
-              <svg viewBox="0 0 32 32" class="w-7 h-7" aria-hidden="true">
-                <defs>
-                  <linearGradient id="play1" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#00d4ff"/><stop offset="1" stop-color="#0a84ff"/>
-                  </linearGradient>
-                  <linearGradient id="play2" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#ffce00"/><stop offset="1" stop-color="#ff9000"/>
-                  </linearGradient>
-                  <linearGradient id="play3" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#ff3a44"/><stop offset="1" stop-color="#c31162"/>
-                  </linearGradient>
-                  <linearGradient id="play4" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#00f076"/><stop offset="1" stop-color="#00a05a"/>
-                  </linearGradient>
-                </defs>
-                <path d="M5 3.2v25.6c0 1 .4 1.7.9 2L19 16 5.9 1.2c-.5.3-.9 1-.9 2z" fill="url(#play1)"/>
-                <path d="M23.7 12.3 19 16l4.7 3.7 5-2.8c1.5-.8 1.5-3 0-3.8l-5-2.8z" fill="url(#play2)"/>
-                <path d="M5.9 30.8 19 16l4.7 3.7L7.2 30.4c-.4.2-.9.4-1.3.4z" fill="url(#play3)"/>
-                <path d="M5.9 1.2 23.7 12.3 19 16 5.9 1.2c-.1 0-.1 0 0 0z" fill="url(#play4)"/>
-              </svg>
-              <div class="leading-tight">
-                <div class="text-[10px] uppercase tracking-wider text-zinc-400">Get it now on</div>
-                <div class="text-sm font-bold text-white">Google Play</div>
-              </div>
-            </a>
-
-            <!-- App Store (iOS, coming soon) -->
-            <a
-              href="mailto:admin@vintract.com?subject=Notify%20me%20when%20the%20iOS%20app%20is%20ready"
-              class="group inline-flex items-center gap-3 rounded-xl border border-white/15 bg-black/70 hover:bg-black px-4 py-2.5 transition shadow-lg shadow-brand-700/20 ring-1 ring-white/5"
-              aria-label="Notify me when the iOS app is ready"
-            >
-              <svg viewBox="0 0 32 32" class="w-7 h-7 text-white" fill="currentColor" aria-hidden="true">
-                <path d="M21.8 16.8c0-3 2.5-4.4 2.6-4.5-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-1 0-2.4-1.1-4-1.1-2 0-3.9 1.2-4.9 3.1-2.1 3.7-.5 9 1.5 11.9 1 1.4 2.2 3 3.7 2.9 1.5-.1 2.1-1 3.9-1s2.3 1 3.9.9c1.6 0 2.6-1.4 3.6-2.9.6-.9 1.1-1.9 1.5-2.9-3.1-.8-3.8-3.1-3.8-5.1zM18.7 7.6c.8-.9 1.3-2.2 1.2-3.4-1.1.1-2.4.7-3.2 1.6-.7.8-1.4 2.1-1.2 3.3 1.2.1 2.4-.6 3.2-1.5z"/>
-              </svg>
-              <div class="leading-tight">
-                <div class="text-[10px] uppercase tracking-wider text-zinc-400">Coming soon to</div>
-                <div class="text-sm font-bold text-white">App Store</div>
-              </div>
-            </a>
-          </div>
-          <p class="mt-3 text-xs text-slate-500">
-            Android currently distributed as a direct APK during internal testing.
-            Tap the badge to download.
-          </p>
-        </div>
-
-        <div class="lg:col-span-8 reveal">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
-
-            <!-- Phone 1: login -->
-            <div>
-              <div class="relative mx-auto w-full max-w-[250px]">
-                <div class="aspect-[9/19] rounded-[2rem] border border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 p-2.5 shadow-2xl shadow-brand-600/30">
-                  <div class="h-full w-full rounded-[1.6rem] bg-gradient-to-br from-white via-slate-50 to-slate-100 flex flex-col items-center justify-center p-5">
-                    <img src="/assets/vintract-mark-v3.png" alt="" class="w-12 h-12 rounded-2xl mb-3 shadow-lg shadow-brand-700/30" width="48" height="48" />
-                    <div class="text-slate-900 font-black tracking-[0.3em] text-xs mb-5">VINTRACT</div>
-                    <div class="w-full space-y-2">
-                      <div class="rounded-lg bg-slate-100 border border-slate-200 h-8 flex items-center px-3 text-[11px] font-medium text-slate-500">Company Code</div>
-                      <div class="rounded-lg bg-slate-100 border border-slate-200 h-8 flex items-center px-3 text-[11px] font-medium text-slate-500">Username</div>
-                      <div class="rounded-lg bg-slate-100 border border-slate-200 h-8 flex items-center px-3 text-[11px] font-medium text-slate-500">Password</div>
-                    </div>
-                    <div class="mt-3 w-full rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 h-9 flex items-center justify-center">
-                      <span class="text-white text-[11px] font-bold">Sign In</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="absolute right-4 top-5 rounded-full bg-accent-500 text-white text-[10px] font-black px-2.5 py-0.5 shadow-lg shadow-accent-500/40">
-                  ANDROID · 2026
-                </div>
-              </div>
-              <div class="mt-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">Login</div>
-            </div>
-
-            <!-- Phone 2: inventory dashboard -->
-            <div>
-              <div class="mx-auto w-full max-w-[250px]">
-                <div class="aspect-[9/19] rounded-[2rem] border border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 p-2.5 shadow-2xl shadow-brand-600/30">
-                  <div class="h-full w-full rounded-[1.6rem] bg-gradient-to-br from-white via-slate-50 to-slate-100 flex flex-col p-4 overflow-hidden">
-                    <div class="flex items-center justify-between mb-3">
-                      <span class="text-slate-900 font-bold text-xs">Inventory</span>
-                      <img src="/assets/vintract-mark-v3.png" alt="" class="w-5 h-5 rounded-md" width="20" height="20" />
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 mb-3">
-                      <div class="rounded-lg bg-white border border-slate-200 p-2">
-                        <div class="text-sm font-extrabold text-slate-900">12,480</div>
-                        <div class="text-[9px] uppercase tracking-wider text-slate-500">In Store</div>
-                      </div>
-                      <div class="rounded-lg bg-white border border-slate-200 p-2">
-                        <div class="text-sm font-extrabold text-slate-900">3,214</div>
-                        <div class="text-[9px] uppercase tracking-wider text-slate-500">On Floor</div>
-                      </div>
-                    </div>
-                    <div class="space-y-1.5">
-                      <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                        <div>
-                          <div class="text-[10px] font-semibold text-slate-800">SS Disc 304</div>
-                          <div class="text-[9px] text-slate-400">RM-0113</div>
-                        </div>
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">620 OK</span>
-                      </div>
-                      <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                        <div>
-                          <div class="text-[10px] font-semibold text-slate-800">Handle Bakelite</div>
-                          <div class="text-[9px] text-slate-400">RM-0221</div>
-                        </div>
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-600 border border-amber-200">84 LOW</span>
-                      </div>
-                      <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                        <div>
-                          <div class="text-[10px] font-semibold text-slate-800">Inner Lid SS</div>
-                          <div class="text-[9px] text-slate-400">RM-0107</div>
-                        </div>
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">1,240 OK</span>
-                      </div>
-                      <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                        <div>
-                          <div class="text-[10px] font-semibold text-slate-800">Gasket 20cm</div>
-                          <div class="text-[9px] text-slate-400">RM-0342</div>
-                        </div>
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">310 OK</span>
-                      </div>
-                    </div>
-                    <div class="mt-auto w-full rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 h-9 flex items-center justify-center">
-                      <span class="text-white text-[11px] font-bold">Scan SKU</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">Inventory Dashboard</div>
-            </div>
-
-            <!-- Phone 3: HR dashboard -->
-            <div>
-              <div class="mx-auto w-full max-w-[250px]">
-                <div class="aspect-[9/19] rounded-[2rem] border border-slate-200 bg-gradient-to-br from-slate-900 to-slate-800 p-2.5 shadow-2xl shadow-brand-600/30">
-                  <div class="h-full w-full rounded-[1.6rem] bg-gradient-to-br from-white via-slate-50 to-slate-100 flex flex-col p-4 overflow-hidden">
-                    <div class="flex items-center justify-between mb-3">
-                      <span class="text-slate-900 font-bold text-xs">Attendance</span>
-                      <img src="/assets/vintract-mark-v3.png" alt="" class="w-5 h-5 rounded-md" width="20" height="20" />
-                    </div>
-                    <div class="rounded-lg bg-white border border-slate-200 p-2.5 mb-2">
-                      <div class="flex items-end justify-between">
-                        <div class="text-lg font-extrabold text-slate-900">78<span class="text-slate-400 text-xs font-bold">/83</span></div>
-                        <div class="text-[9px] uppercase tracking-wider text-slate-500">Present Today</div>
-                      </div>
-                      <div class="mt-1.5 h-1.5 rounded-full bg-slate-100 overflow-hidden">
-                        <div class="h-full w-[94%] rounded-full bg-gradient-to-r from-brand-500 to-accent-500"></div>
-                      </div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 mb-2">
-                      <div class="rounded-lg bg-white border border-slate-200 p-2">
-                        <div class="text-sm font-extrabold text-slate-900">4</div>
-                        <div class="text-[9px] uppercase tracking-wider text-slate-500">Late</div>
-                      </div>
-                      <div class="rounded-lg bg-white border border-slate-200 p-2">
-                        <div class="text-sm font-extrabold text-slate-900">1</div>
-                        <div class="text-[9px] uppercase tracking-wider text-slate-500">On Leave</div>
-                      </div>
-                    </div>
-                    <div class="space-y-1.5">
-                      <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                        <div class="text-[10px] font-semibold text-slate-800">Kavya E.</div>
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">IN 08:02</span>
-                      </div>
-                      <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                        <div class="text-[10px] font-semibold text-slate-800">Suresh R.</div>
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200">IN 08:11</span>
-                      </div>
-                      <div class="rounded-lg bg-white border border-slate-200 px-2.5 py-1.5 flex items-center justify-between">
-                        <div class="text-[10px] font-semibold text-slate-800">Devi M.</div>
-                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-violet-50 text-violet-600 border border-violet-200">OUT 17:31</span>
-                      </div>
-                    </div>
-                    <div class="mt-auto w-full rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 h-9 flex items-center justify-center">
-                      <span class="text-white text-[11px] font-bold">View Register</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-3 text-center text-xs font-semibold uppercase tracking-wider text-slate-500">HR Dashboard</div>
-            </div>
-
-          </div>
+          <p class="cta__meta">Harikrishna Reddy, Founder · We reply within one business day.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ AI ============ -->
-  <section id="ai" class="relative py-20">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="grid md:grid-cols-12 gap-12 items-center">
-        <div class="md:col-span-6 reveal">
-          <div class="text-xs uppercase tracking-[0.3em] text-accent-500 mb-4">Roadmap</div>
-          <h2 class="text-4xl md:text-5xl font-bold leading-tight text-slate-900">
-            <span class="bg-gradient-to-r from-accent-500 to-brand-600 bg-clip-text text-transparent">AI-native</span> from the ground up.
-          </h2>
-          <p class="mt-6 text-slate-600 text-lg leading-relaxed">
-            We don't bolt models on. The operational ledger is the training set. Predictive
-            shortages from the scan stream, anomaly detection over QC + waste data, a chat
-            surface that answers the night-shift's "why are we behind on Order CKR-247?"
-            in natural language.
-          </p>
-        </div>
-
-        <div class="md:col-span-6 reveal">
-          <div class="ai-grid grid grid-cols-2 gap-3">
-            <div class="ai-tile"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg><span>Predictive shortages</span></div>
-            <div class="ai-tile"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg><span>QC anomaly detection</span></div>
-            <div class="ai-tile"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>Conversational dashboards</span></div>
-            <div class="ai-tile"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vision-based inspection</span></div>
-            <div class="ai-tile"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Document AI (GST, POs)</span></div>
-            <div class="ai-tile"><svg viewBox="0 0 24 24" fill="none" class="w-5 h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Predictive maintenance</span></div>
-          </div>
-
-          <div class="ai-terminal mt-6 reveal" id="ai-terminal">
-            <div class="ai-terminal__bar">
-              <span class="ai-terminal__dot ai-terminal__dot--red"></span>
-              <span class="ai-terminal__dot ai-terminal__dot--yellow"></span>
-              <span class="ai-terminal__dot ai-terminal__dot--green"></span>
-              <span class="ai-terminal__title">vintract-ai · night shift</span>
-            </div>
-            <div class="ai-terminal__body font-mono text-sm">
-              <div class="ai-terminal__line">
-                <span class="text-accent-500">supervisor $</span>
-                <span class="ai-terminal__prompt" id="ai-prompt"></span>
-                <span class="ai-terminal__cursor">▌</span>
-              </div>
-              <div class="ai-terminal__response mt-3 hidden" id="ai-response">
-                <span class="text-brand-600">vintract-ai ›</span>
-                <span id="ai-answer"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HOW WE DEPLOY ============ -->
-  <section id="how" class="relative py-16 border-y border-slate-200 bg-white/50">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="text-center mb-12 reveal">
-        <div class="text-xs uppercase tracking-[0.3em] text-slate-500 mb-4">How we deploy</div>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight text-slate-900">Weeks, not years.</h2>
-        <p class="mt-4 text-slate-600 max-w-2xl mx-auto">
-          A scoped, fixed-fee rollout. From kickoff to first scan in about 6 weeks for a single-site factory.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-4 gap-4 max-w-5xl mx-auto reveal">
-        <div class="card text-center">
-          <div class="text-3xl font-black text-brand-600 mb-2">01</div>
-          <h3 class="card__title">Discovery</h3>
-          <p class="card__body">SKUs, stations, BOMs, integrations. We walk the floor and scope the work.</p>
-        </div>
-        <div class="card text-center">
-          <div class="text-3xl font-black text-brand-600 mb-2">02</div>
-          <h3 class="card__title">Provision</h3>
-          <p class="card__body">AWS infra, IoT Core, Pi units, certs and your domain. All scripted via Terraform.</p>
-        </div>
-        <div class="card text-center">
-          <div class="text-3xl font-black text-brand-600 mb-2">03</div>
-          <h3 class="card__title">Configure</h3>
-          <p class="card__body">Categories, vendors, products, BOMs imported. Users + roles set up. Operator training.</p>
-        </div>
-        <div class="card text-center">
-          <div class="text-3xl font-black text-brand-600 mb-2">04</div>
-          <h3 class="card__title">Go live</h3>
-          <p class="card__body">First scan on the floor. Real-time stock, live alerts, daily reports. Support throughout.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section id="faq" class="relative py-16">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="max-w-2xl mb-12 reveal">
-        <div class="text-xs uppercase tracking-[0.3em] text-brand-600 mb-4">FAQ</div>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight text-slate-900">
-          Straight answers.
-        </h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="card reveal">
-          <h3 class="card__title text-lg">What does Industry 4.0 cost for a small factory?</h3>
-          <p class="card__body mt-3">
-            A fraction of an enterprise ERP. Vintract runs on lean cloud infrastructure,
-            you pay only for what we build for your plant, and most deployments go live for less
-            than the annual maintenance fee of a legacy system. Ask us for a quote
-            sized to your plant.
-          </p>
-        </div>
-        <div class="card reveal">
-          <h3 class="card__title text-lg">Can we start with one workflow instead of a full ERP?</h3>
-          <p class="card__body mt-3">
-            Yes. Hyundai Transys India started with digital autonomous maintenance check
-            sheets alone. Pick the workflow that hurts most, digitise it, and expand only
-            if it earns its keep.
-          </p>
-        </div>
-        <div class="card reveal">
-          <h3 class="card__title text-lg">How long does deployment take?</h3>
-          <p class="card__body mt-3">
-            Weeks, not years. A focused workflow ships in about three weeks. A full
-            ERP rollout, including IoT scanning stations on the floor, typically lands
-            in about six weeks.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GET THE APPS ============ -->
-  <section id="apps" class="relative py-20 border-y border-slate-200 bg-white/50">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="text-center mb-12 reveal">
-        <div class="text-xs uppercase tracking-[0.3em] text-slate-500 mb-4">Get the apps</div>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight text-slate-900">Three apps. One system.</h2>
-        <p class="mt-4 text-slate-600 max-w-2xl mx-auto">
-          A purpose-built surface for every person on the floor: the gate, the store, and the team.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-5 max-w-5xl mx-auto reveal">
-
-        <!-- Punch -->
-        <div class="card flex flex-col">
-          <div class="w-12 h-12 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-center mb-4">
-            <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-teal-600" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">Vintract Punch</h3>
-          <p class="mt-1.5 text-sm text-slate-600 flex-1">Face-recognition attendance kiosk for the factory gate. On-device matching, shift-aware clock-in/out, works offline.</p>
-          <!-- SWAP: replace href with the Google Play URL + badge once published -->
-          <a href="https://vintract-app-downloads-prod-764416828771.s3.ap-south-1.amazonaws.com/punch/vintract-punch-latest.apk"
-             class="mt-5 inline-flex items-center justify-center gap-2 rounded-md bg-teal-600 hover:bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white transition">
-            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download APK
-          </a>
-          <span class="mt-2 text-[11px] text-slate-400 text-center">Android · sideload</span>
-        </div>
-
-        <!-- Ops -->
-        <div class="card flex flex-col">
-          <div class="w-12 h-12 rounded-xl bg-violet-50 border border-violet-200 flex items-center justify-center mb-4">
-            <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-violet-600" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">Vintract Ops</h3>
-          <p class="mt-1.5 text-sm text-slate-600 flex-1">The operator app. Scan barcodes to receive stock, move material to the floor, and run production, right from a phone.</p>
-          <!-- SWAP: replace href with the Google Play URL + badge once published -->
-          <a href="https://vintract-app-downloads-prod-764416828771.s3.ap-south-1.amazonaws.com/mobile/vintract-mobile-latest.apk"
-             class="mt-5 inline-flex items-center justify-center gap-2 rounded-md bg-violet-600 hover:bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white transition">
-            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download APK
-          </a>
-          <span class="mt-2 text-[11px] text-slate-400 text-center">Android · sideload</span>
-        </div>
-
-        <!-- People -->
-        <div class="card flex flex-col">
-          <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center mb-4">
-            <svg viewBox="0 0 24 24" fill="none" class="w-6 h-6 text-sky-600" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <h3 class="text-lg font-bold text-slate-900">Vintract People</h3>
-          <p class="mt-1.5 text-sm text-slate-600 flex-1">Employee self-service on your own phone: your attendance, payslips, documents and profile. Punching stays at the factory kiosk.</p>
-          <!-- SWAP: replace href with the Google Play URL + badge once published -->
-          <a href="https://vintract-app-downloads-prod-764416828771.s3.ap-south-1.amazonaws.com/people/vintract-people-latest.apk"
-             class="mt-5 inline-flex items-center justify-center gap-2 rounded-md bg-sky-600 hover:bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white transition">
-            <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download APK
-          </a>
-          <span class="mt-2 text-[11px] text-slate-400 text-center">Android · sideload · <a href="https://app.motley-hsr.vintract.com" class="underline hover:text-slate-600">or use the web app</a></span>
-        </div>
-
-      </div>
-      <p class="mt-8 text-center text-xs text-slate-400 reveal">
-        Android builds are sideload APKs today; Google Play listings are on the way.
-      </p>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" class="relative py-20">
-    <div class="mx-auto max-w-4xl px-6">
-      <div class="reveal text-center mb-12">
-        <div class="text-xs uppercase tracking-[0.3em] text-brand-600 mb-4">Get in touch</div>
-        <h2 class="text-4xl md:text-5xl font-bold leading-tight text-slate-900">
-          Let's wire up your factory.
-        </h2>
-        <p class="mt-6 text-slate-600 text-lg max-w-2xl mx-auto">
-          30-minute walkthrough of live systems, then a scoping call for your floor.
-          Typical deployment is about 6 weeks from kickoff to first scan.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-4 reveal">
-        <div class="contact-card">
-          <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-brand-600" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <div>
-            <div class="text-xs uppercase tracking-wider text-slate-500">Founder</div>
-            <div class="text-sm font-semibold text-slate-900">Harikrishna Reddy</div>
-          </div>
-        </div>
-        <a href="mailto:admin@vintract.com" class="contact-card">
-          <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-accent-500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <div>
-            <div class="text-xs uppercase tracking-wider text-slate-500">Email</div>
-            <div class="text-sm font-semibold text-slate-900">admin@vintract.com</div>
-          </div>
-        </a>
-        <a href="tel:+918792508034" class="contact-card">
-          <svg viewBox="0 0 24 24" fill="none" class="w-5 h-5 text-fuchsia-500" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <div>
-            <div class="text-xs uppercase tracking-wider text-slate-500">Phone</div>
-            <div class="text-sm font-semibold text-slate-900">+91 87925 08034</div>
-          </div>
-        </a>
-      </div>
-
-      <div class="mt-12 text-center reveal">
-        <a href="/contact.html" class="inline-flex items-center gap-2 rounded-md bg-brand-600 hover:bg-brand-700 px-6 py-3 text-sm font-bold text-white transition">
-          Book a demo
-          <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-        <p class="mt-4 text-xs text-slate-500">Typically respond within one business day.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
   </main>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="relative border-t border-slate-200 bg-slate-100 pt-12 pb-8">
-    <div class="mx-auto max-w-screen-2xl px-6 lg:px-10">
-      <div class="grid md:grid-cols-4 gap-8 mb-10">
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-2 mb-4">
-            <img src="/assets/vintract-mark-v3.png" alt="" class="w-7 h-7 rounded-lg" width="28" height="28" />
-            <span class="font-bold tracking-tight text-slate-900">vintract</span>
-          </div>
-          <p class="text-sm text-slate-600 max-w-md leading-relaxed">
-            Custom Industry 4.0 systems for manufacturers. We understand how your
-            factory runs and build its software around it: inventory, production,
-            IoT scanning, mobile apps. Hosted on AWS, supported by one team.
-          </p>
-          <div class="mt-5 text-xs text-slate-500 leading-relaxed">
-            Vintract Tech Systems Private Limited<br />
-            Villa No 7A, Artha Reviera, Anekal Road, Marsur,<br />
-            Bengaluru, Karnataka 562106, India
-          </div>
-        </div>
-
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__grid">
         <div>
-          <div class="text-xs uppercase tracking-wider text-slate-500 mb-3">Product</div>
-          <ul class="space-y-2 text-sm text-slate-700">
-            <li><a href="#platform" class="hover:text-brand-600">Platform</a></li>
-            <li><a href="#jishu" class="hover:text-brand-600">Jishu · TPM check sheets</a></li>
-            <li><a href="#varuna" class="hover:text-brand-600">Varuna · EHS inspections</a></li>
-            <li><a href="#mobile" class="hover:text-brand-600">Mobile app</a></li>
-            <li><a href="#apps" class="hover:text-brand-600">Download apps</a></li>
-            <li><a href="#ai" class="hover:text-brand-600">AI roadmap</a></li>
-            <li><a href="#how" class="hover:text-brand-600">How we deploy</a></li>
+          <a href="#top" class="logo"><img src="/assets/vintract-mark-v3.png" alt="" width="34" height="34" /><span>VINTRACT</span></a>
+          <p>Vintract Tech Systems Private Limited<br />Villa No 7A, Artha Reviera, Anekal Road, Marsur, Bengaluru, Karnataka 562106, India</p>
+        </div>
+        <div>
+          <h4>Products</h4>
+          <ul>
+            <li><a href="#jishu">Jishu · TPM check sheets</a></li>
+            <li><a href="#varuna">Varuna · EHS inspections</a></li>
+            <li><a href="#platform">Factory ERP and IoT</a></li>
+            <li><a href="#apps">Android apps</a></li>
           </ul>
         </div>
-
         <div>
-          <div class="text-xs uppercase tracking-wider text-slate-500 mb-3">Get in touch</div>
-          <ul class="space-y-2 text-sm text-slate-700">
-            <li class="text-slate-900 font-semibold">Harikrishna Reddy</li>
-            <li><a href="mailto:admin@vintract.com" class="hover:text-brand-600">admin@vintract.com</a></li>
-            <li><a href="tel:+918792508034" class="hover:text-brand-600">+91 87925 08034</a></li>
-            <li><a href="/privacy.html" class="hover:text-brand-600">Privacy policy</a></li>
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:admin@vintract.com">admin@vintract.com</a></li>
+            <li><a href="tel:+918792508034">+91 87925 08034</a></li>
+            <li><a href="/contact.html">Book a demo</a></li>
+            <li><a href="/privacy.html">Privacy policy</a></li>
           </ul>
         </div>
       </div>
-
-      <div class="border-t border-slate-200 pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-        <div>&copy; 2026 Vintract Tech Systems Private Limited. Made in India.</div>
-        <div class="flex items-center gap-4">
-          <span class="inline-flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-accent-500"></span>All systems operational</span>
-        </div>
+      <div class="footer__base">
+        <span>&copy; 2026 Vintract Tech Systems Private Limited</span>
+        <span>Made in India</span>
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('menu-btn'), nav = document.getElementById('nav');
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      nav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A') { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+      });
+
+      // Sections animate in once, when they enter the screen.
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('is-in'); }); }
+      else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -14% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      // Scroll-linked motion: progress bar, hero drift, photo parallax, sliding words.
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var progress = document.getElementById('progress'), header = document.getElementById('header');
+      var heroBg = document.getElementById('hero-bg'), heroIn = document.getElementById('hero-in');
+      var photos = document.querySelectorAll('.row__photo img, .band__bg');
+      var lines = document.querySelectorAll('.ticker__line');
+      var steps = document.querySelector('.steps');
+      var ticking = false;
+      function frame() {
+        ticking = false;
+        var y = window.scrollY, vh = window.innerHeight;
+        var max = document.documentElement.scrollHeight - vh;
+        progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+        header.classList.toggle('is-scrolled', y > 10);
+        if (y < vh * 1.2) {
+          heroBg.style.setProperty('--hy', (y * 0.28).toFixed(1) + 'px');
+          heroBg.style.setProperty('--hs', (1.08 + y * 0.00018).toFixed(4));
+          heroIn.style.setProperty('--ty', (y * -0.12).toFixed(1) + 'px');
+          heroIn.style.setProperty('--to', Math.max(0, 1 - y / (vh * 0.75)).toFixed(3));
+        }
+        photos.forEach(function (el) {
+          var r = el.parentElement.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) return;
+          var off = (r.top + r.height / 2 - vh / 2) / vh;
+          el.style.setProperty('--py', (off * -r.height * 0.11).toFixed(1) + 'px');
+        });
+        lines.forEach(function (el) {
+          var r = el.parentElement.getBoundingClientRect();
+          if (r.bottom < -100 || r.top > vh + 100) return;
+          var start = parseFloat(el.dataset.start || '0');
+          el.style.setProperty('--tx', (start + (vh - r.top) * parseFloat(el.dataset.speed)).toFixed(1) + 'px');
+        });
+        if (steps) {
+          var s = steps.getBoundingClientRect();
+          steps.style.setProperty('--line', Math.max(0, Math.min(1, (vh * 0.85 - s.top) / (vh * 0.5))).toFixed(3));
+        }
+      }
+      function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      frame();
+    })();
+  </script>
 </body>
 </html>
