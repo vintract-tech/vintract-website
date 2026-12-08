@@ -526,3 +526,90 @@ textarea.form-input { resize: vertical; min-height: 110px; }
 /* Safety net: if JS is disabled entirely (no GSAP path runs at all),
    reveal blocks must still be visible. */
 .no-js .reveal { opacity: 1 !important; transform: none !important; }
+
+
+/* ============ products (Jishu, Varuna) ============ */
+.product {
+  position: relative;
+  border: 1px solid rgb(226, 232, 240);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 28px 22px;
+  box-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.25);
+}
+@media (min-width: 768px) { .product { padding: 48px; } }
+.product__point {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.product__point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #8b5cf6, #10b981);
+}
+.product__point--sky::before { background: linear-gradient(90deg, #0284c7, #10b981); }
+.product__float {
+  position: absolute;
+  bottom: 13%;
+  width: 190px;
+  border-radius: 14px;
+  border: 1px solid rgb(226, 232, 240);
+  background: #fff;
+  padding: 10px 12px;
+  box-shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.35);
+  display: none;
+}
+@media (min-width: 480px) { .product__float { display: block; } }
+.product__float--left { left: -120px; }
+.product__float--right { right: -120px; }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .product__float--left { left: -70px; }
+  .product__float--right { right: -70px; }
+}
+
+/* ============ customers ============ */
+.customer {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px solid rgb(226, 232, 240);
+  border-radius: 18px;
+  background: #fff;
+  padding: 18px 20px;
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.customer:hover {
+  border-color: rgba(124, 58, 237, 0.35);
+  box-shadow: 0 16px 36px -22px rgba(124, 58, 237, 0.45);
+  transform: translateY(-2px);
+}
+.customer__mark {
+  flex: none;
+  min-width: 132px;
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  padding: 14px 12px;
+  border-radius: 12px;
+  background: rgb(248, 250, 252);
+  border: 1px solid rgb(226, 232, 240);
+}
+.customer__mark--navy { color: #002c5f; }
+.customer__mark--slate { color: rgb(30, 41, 59); }
+.customer__logo { flex: none; width: 132px; height: 56px; object-fit: contain; }
+.customer__meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.customer__name { font-weight: 700; color: rgb(15, 23, 42); }
+.customer__what { font-size: 0.85rem; color: rgb(100, 116, 139); line-height: 1.35; }
+@media (max-width: 479px) {
+  .customer { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .customer__mark { min-width: 0; }
+}
