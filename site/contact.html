@@ -179,6 +179,12 @@
               </label>
             </div>
 
+            <!-- Trap for bots: people never see or fill this. -->
+            <div class="hidden" aria-hidden="true">
+              <label for="f-website">Website</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
             <!-- Section 2: free-text message, full width, label clearly above -->
             <div class="mt-6">
               <label for="f-message" class="form-label">
@@ -199,7 +205,7 @@
             </div>
 
             <div id="f-success" class="hidden mt-6 rounded-xl border border-accent-500/40 bg-accent-500/10 px-4 py-3 text-sm text-emerald-700">
-              ✓ Thanks. We'll reach out within one business day. Check your email for our reply.
+              ✓ Thanks, your enquiry has reached us. We'll reply within one business day.
             </div>
             <div id="f-error" class="hidden mt-6 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-700">
               Couldn't submit just now. Email us at <a href="mailto:admin@vintract.com" class="underline">admin@vintract.com</a> and we'll pick it up.
@@ -221,56 +227,45 @@
   </footer>
 
   <script>
-    /* Contact form handler.
-     *
-     * Production-grade backend (Lambda + SES) is a follow-up step.
-     * For today the form composes a mailto: with all the fields and
-     * opens the user's mail client. Always shows a success message in
-     * the UI so the visitor knows their email is queued.
-     */
+    /* Contact form handler: posts the enquiry to the Lambda behind
+     * infra/contact_form.tf, which emails it to the sales inbox.
+     * The success message shows only when the email was accepted. */
     (function () {
+      const ENDPOINT = "https://tpfw3g011h.execute-api.ap-south-1.amazonaws.com/enquiry";
       const form = document.getElementById("demo-form");
       const okBox = document.getElementById("f-success");
       const errBox = document.getElementById("f-error");
       const submit = document.getElementById("f-submit");
+      const val = (id) => document.getElementById(id).value.trim();
 
-      form.addEventListener("submit", (e) => {
+      form.addEventListener("submit", async (e) => {
         e.preventDefault();
         okBox.classList.add("hidden");
         errBox.classList.add("hidden");
         submit.disabled = true;
-
         try {
-          const data = {
-            name:     document.getElementById("f-name").value.trim(),
-            email:    document.getElementById("f-email").value.trim(),
-            company:  document.getElementById("f-company").value.trim(),
-            phone:    document.getElementById("f-phone").value.trim(),
-            industry: document.getElementById("f-industry").value,
-            size:     document.getElementById("f-size").value,
-            message:  document.getElementById("f-message").value.trim(),
-          };
-          const subject = `Demo request from ${data.company || data.name}`;
-          const body =
-            `Demo request from the Vintract website.\n\n` +
-            `Name:     ${data.name}\n` +
-            `Email:    ${data.email}\n` +
-            `Phone:    ${data.phone}\n` +
-            `Company:  ${data.company}\n` +
-            `Industry: ${data.industry}\n` +
-            `Size:     ${data.size}\n\n` +
-            `Message:\n${data.message || "-"}\n`;
-          const href =
-            `mailto:admin@vintract.com` +
-            `?subject=${encodeURIComponent(subject)}` +
-            `&body=${encodeURIComponent(body)}`;
-          window.location.href = href;
+          const res = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: val("f-name"),
+              email: val("f-email"),
+              company: val("f-company"),
+              phone: val("f-phone"),
+              industry: val("f-industry"),
+              size: val("f-size"),
+              message: val("f-message"),
+              website: val("f-website"),
+              consent: document.getElementById("f-consent").checked,
+            }),
+          });
+          if (!res.ok) throw new Error(String(res.status));
           okBox.classList.remove("hidden");
           form.reset();
-        } catch (e) {
+        } catch (err) {
           errBox.classList.remove("hidden");
         } finally {
-          setTimeout(() => { submit.disabled = false; }, 800);
+          submit.disabled = false;
         }
       });
     })();
