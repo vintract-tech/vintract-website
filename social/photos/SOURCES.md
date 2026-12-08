@@ -11,3 +11,5 @@ All photos are from Unsplash under the free Unsplash licence (commercial use all
 | lathe-operator.jpg | photo-1565954786194-d22abeaac3ae |
 | extinguisher.jpg | photo-1595306394931-b35768661692 |
 | welder.jpg | photo-1681407979977-ea6060c802f6 |
+| fireworks.jpg | photo-1503803508152-7790ae3cb125 |
+| sunrise-chimneys.jpg | photo-1752308417304-68cd559f5faf |
