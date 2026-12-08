@@ -323,3 +323,22 @@ ul { padding: 0; list-style: none; }
   .steps::after { transform: none; }
 }
 @media (max-width: 560px) { .scroll-cue { display: none; } }
+
+/* ================= AI panels ================= */
+.ai { margin-top: 22px; position: relative; border-radius: 18px; padding: 18px 20px; color: #fff; background: linear-gradient(135deg, #1b0f3a 0%, #070912 70%); overflow: hidden; isolation: isolate; }
+.ai::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(120deg, var(--brand), var(--amber), var(--brand)); background-size: 200% 100%; animation: aiborder 5s linear infinite; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; z-index: -1; }
+.ai::after { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(124, 58, 237, .55), transparent 65%); z-index: -1; animation: aiglow 4s ease-in-out infinite alternate; }
+@keyframes aiborder { to { background-position: 200% 0; } }
+@keyframes aiglow { to { transform: translate(-30px, 30px) scale(1.15); opacity: .7; } }
+.ai__head { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; }
+.ai__head svg { width: 20px; height: 20px; color: var(--amber); flex: none; }
+.ai__head small { margin-left: auto; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); background: var(--amber); border-radius: 999px; padding: 4px 10px; }
+.ai ul { margin-top: 12px; display: grid; gap: 8px; }
+.ai li { position: relative; padding-left: 22px; font-size: 15px; font-weight: 500; color: #e2e8f0; }
+.ai li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 8px; height: 8px; border-radius: 2px; background: var(--amber); transform: rotate(45deg); }
+.ai p { margin-top: 10px; font-size: 15px; color: #e2e8f0; }
+.row.is-in .row__text > :nth-child(6) { transition-delay: 1s; }
+.row.is-in .row__text > :nth-child(7) { transition-delay: 1.12s; }
+@media (prefers-reduced-motion: reduce) { .ai::before, .ai::after { animation: none; } }
+
+.hero .chips li:nth-child(4) { animation-delay: 1.25s; }
