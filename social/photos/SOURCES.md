@@ -21,7 +21,7 @@ Kept separate from the post photos: the home page uses its own set.
 | File | Unsplash photo id |
 |---|---|
 | hero.webp | photo-1647427060118-4911c9821b82 |
-| jishu.webp | photo-1748640857973-93524ef0fe7d |
+| jishu-tablet.webp | photo-1668511238530-ab0d1bc3037c |
 | varuna.webp | photo-1690973692388-239878450c7b |
 | erp.webp | photo-1701328778019-e95dedbf5346 |
 | how.webp | photo-1717386255773-1e3037c81788 |
