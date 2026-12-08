@@ -9,7 +9,7 @@ const BG = "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=2400&
 
 const contacts = [
   { icon: Mail,         color: "#a78bfa", label: "Email",    value: "admin@vintract.com",         href: "mailto:admin@vintract.com"           },
-  { icon: Phone,        color: "#34d399", label: "Phone",    value: "+91 98661 54639",             href: "tel:+919866154639"                   },
+  { icon: Phone,        color: "#34d399", label: "Phone",    value: "+91 87925 08034",             href: "tel:+918792508034"                   },
   { icon: ExternalLink, color: "#e879f9", label: "LinkedIn", value: "/company/vintract",           href: "https://linkedin.com/company/vintract" },
 ];
 
