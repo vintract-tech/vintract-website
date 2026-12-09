@@ -26,3 +26,13 @@ Kept separate from the post photos: the home page uses its own set.
 | erp.webp | photo-1701328778019-e95dedbf5346 |
 | how.webp | photo-1717386255773-1e3037c81788 |
 | cta.webp | photo-1598302936625-6075fbd98dd7 |
+
+## January 2027 post photos
+
+| File | Unsplash photo id |
+|---|---|
+| panel-check.jpg | photo-1748027869634-fc2e545cfb0c |
+| extinguishers-wall.jpg | photo-1651054549146-09fb37f4486f |
+| car-body-robots.jpg | photo-1567789884554-0b844b597180 |
+| hydrant-valve.jpg | photo-1577678923709-758495cb4497 |
+| floor-walk.jpg | photo-1761195696590-3490ea770aa1 |
