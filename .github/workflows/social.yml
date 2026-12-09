@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
     paths: ["social/posts/**", "social/images/**"]
+  # Daily at 08:30 IST: approved posts that did not fit in Buffer's queue go in as slots free up.
+  schedule:
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:

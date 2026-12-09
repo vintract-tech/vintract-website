@@ -161,6 +161,11 @@ async function main() {
         writeFileSync(LEDGER, JSON.stringify(ledger, null, 2) + "\n");
         console.log(`  sent to ${service}: ${id}`);
       } catch (e) {
+        // Buffer's queue is full: not a failure, the daily run tries again once a slot is free
+        if (/limit reached/i.test(e.message)) {
+          console.log(`  waiting ${post.file} -> ${service}: ${e.message}`);
+          continue;
+        }
         failed += 1;
         console.error(`  FAILED ${post.file} -> ${service}: ${e.message}`);
       }
